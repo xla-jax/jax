@@ -1,0 +1,55 @@
+# Copyright 2026 The OpenXLA Authors. All Rights Reserved.
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+# ============================================================================
+
+# Smoke-test workflow to verify that the amd-rbe-openxla-xla self-hosted
+# runners are online and able to pick up and execute jobs.
+name: Test AMD RBE Runners
+
+permissions:
+  contents: read
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - test-amd-rbe-runners
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: ${{ github.ref != 'main' }}
+
+jobs:
+  runner-smoke-test:
+    name: AMD RBE Runner Smoke Test
+    runs-on: amd-rbe-gfx950
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Runner info
+        run: |
+          echo "Runner name : ${RUNNER_NAME}"
+          echo "Runner OS   : ${RUNNER_OS}"
+          echo "Runner arch : ${RUNNER_ARCH}"
+          echo "Hostname    : $(hostname)"
+
+      - name: CPU info
+        run: lscpu
+
+      - name: Memory info
+        run: free -h
+
+      - name: Done
+        run: echo "amd-rbe-openxla-xla runner picked up and executed the job successfully."
