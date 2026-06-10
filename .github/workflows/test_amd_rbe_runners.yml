@@ -33,7 +33,7 @@ concurrency:
 jobs:
   runner-smoke-test:
     name: AMD RBE Runner Smoke Test
-    runs-on: amd-rbe-gfx950
+    runs-on: amd-rbe-jax-gfx950
     defaults:
       run:
         shell: bash
